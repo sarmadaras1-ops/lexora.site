@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works - Lexora</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.6; 
+            color: #333;
+            background: #f5f7fb;
+        }
+
+```
+    /* Header */
+    .header {
+        background: white;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+    
+    .nav-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #ffc107;
+        text-decoration: none;
+    }
+    
+    .nav-logo i { color: #ffc107; }
+    
+    .nav-links {
+        display: flex;
+        gap: 2.5rem;
+        align-items: center;
+    }
+    
+    .nav-link {
+        color: #333;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 1rem;
+        transition: color 0.3s;
+    }
+    
+    .nav-link:hover { color: #ffc107; }
+    .nav-link.active { color: #ffc107; font-weight: 600; }
+    
+    .login-btn {
+        background: #ffc107;
+        color: #333;
+        padding: 0.7rem 2rem;
+        border-radius: 25px;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.3s;
+    }
+    
+    .login-btn:hover { transform: scale(1.05); }
+    
+    /* Hero Section */
+    .hero {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 5rem 2rem;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+        opacity: 0.95;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    /* Main Content */
+    .content {
+        max-width: 1200px;
+        margin: -3rem auto 5rem;
+        padding: 0 2rem;
+        position: relative;
+        z-index: 10;
+    }
+
+    /* Steps Section */
+    .steps-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-bottom: 4rem;
+    }
+
+    .step-card {
+        background: white;
+        padding: 3rem 2rem;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        text-align: center;
+        transition: transform 0.3s;
+        position: relative;
+    }
+
+    .step-card:hover {
+        transform: translateY(-10px);
+    }
+
+    .step-number {
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: bold;
+        box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+    }
+
+    .step-icon {
+        font-size: 4rem;
+        margin: 1rem 0;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .step-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: #333;
+    }
+
+    .step-card p {
+        color: #666;
+        line-height: 1.8;
+        font-size: 1rem;
+    }
+
+    /* Features Grid */
+    .features-section {
+        background: white;
+        padding: 3rem;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        margin-bottom: 4rem;
+    }
+
+    .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: #333;
+    }
+
+    .section-subtitle {
+        text-align: center;
+        color: #666;
+        margin-bottom: 3rem;
+        font-size: 1.1rem;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+    }
+
+    .feature-item {
+        display: flex;
+        gap: 1rem;
+        padding: 1.5rem;
+        border-radius: 15px;
+        background: #f8f9fa;
+        transition: background 0.3s;
+    }
+
+    .feature-item:hover {
+        background: #e9ecef;
+    }
+
+    .feature-icon-small {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        flex-shrink: 0;
+    }
+
+    .feature-text h4 {
+        margin-bottom: 0.5rem;
+        color: #333;
+        font-size: 1.1rem;
+    }
+
+    .feature-text p {
+        color: #666;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    /* FAQ Section */
+    .faq-section {
+        background: white;
+        padding: 3rem;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        margin-bottom: 4rem;
+    }
+
+    .faq-item {
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 1.5rem;
+    }
+
+    .faq-item:last-child {
+        border-bottom: none;
+    }
+
+    .faq-question {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 0.5rem;
+        font-size: 1.1rem;
+    }
+
+    .faq-answer {
+        color: #666;
+        line-height: 1.7;
+    }
+
+    /* CTA Section */
+    .cta-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 4rem 2rem;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .cta-section h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .cta-section p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        opacity: 0.95;
+    }
+
+    .cta-btn {
+        background: #ffc107;
+        color: #333;
+        padding: 1.2rem 3rem;
+        border-radius: 50px;
+        font-size: 1.2rem;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: transform 0.3s;
+    }
+
+    .cta-btn:hover {
+        transform: scale(1.05);
+    }
+
+    /* Mobile Menu */
+    .mobile-toggle {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+    }
+    
+    .mobile-toggle span {
+        width: 25px;
+        height: 3px;
+        background: #333;
+        margin: 3px 0;
+        transition: 0.3s;
+    }
+    
+    @media (max-width: 768px) {
+        .mobile-toggle { display: flex; }
+        
+        .nav-links {
+            position: fixed;
+            top: 70px;
+            left: -100%;
+            width: 100%;
+            height: calc(100vh - 70px);
+            background: white;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding-top: 2rem;
+            transition: 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-links.active { left: 0; }
+        
+        .hero h1 { font-size: 2rem; }
+        .hero p { font-size: 1rem; }
+        .section-title { font-size: 2rem; }
+        .steps-container { grid-template-columns: 1fr; }
+    }
+</style>
+```
+
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="nav-logo">
+                💰 LEXORA
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="how-it-works.html" class="nav-link active">How It Works</a>
+                <a href="earning-plans.html" class="nav-link">Earning Plans</a>
+                <a href="faq.html" class="nav-link">FAQ</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="index.html" class="login-btn">Get Started</a>
+            </div>
+            <div class="mobile-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+```
+<!-- Hero Section -->
+<section class="hero">
+    <h1>How Lexora Works</h1>
+    <p>Start earning money in 3 simple steps. No experience required!</p>
+</section>
+
+<!-- Main Content -->
+<div class="content">
+    <!-- Steps Section -->
+    <div class="steps-container">
+        <div class="step-card">
+            <div class="step-number">1</div>
+            <div class="step-icon">
+                👤
+            </div>
+            <h3>Sign Up Free</h3>
+            <p>Create your account in seconds using just your email address. No credit card required, no hidden fees. Get instant access to your earning dashboard.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">2</div>
+            <div class="step-icon">
+                ✅
+            </div>
+            <h3>Complete Tasks</h3>
+            <p>Choose from surveys, video ads, and simple tasks. Work at your own pace, anytime, anywhere. Each task shows the reward amount before you start.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">3</div>
+            <div class="step-icon">
+                💵
+            </div>
+            <h3>Get Paid</h3>
+            <p>Request payout via PayPal, cryptocurrency, or bank transfer once you reach $5. Most payments are processed within 24-48 hours.</p>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="features-section">
+        <h2 class="section-title">What Makes Lexora Different?</h2>
+        <p class="section-subtitle">We're committed to providing the best earning experience</p>
+        
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon-small">
+                    ⚡
+                </div>
+                <div class="feature-text">
+                    <h4>Instant Tracking</h4>
+                    <p>Your earnings update in real-time as you complete tasks</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon-small">
+                    🛡️
+                </div>
+                <div class="feature-text">
+                    <h4>100% Secure</h4>
+                    <p>Bank-level encryption keeps your data and earnings safe</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon-small">
+                    📱
+                </div>
+                <div class="feature-text">
+                    <h4>Mobile Friendly</h4>
+                    <p>Earn on any device - desktop, tablet, or smartphone</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon-small">
+                    👥
+                </div>
+                <div class="feature-text">
+                    <h4>Referral Bonuses</h4>
+                    <p>Earn $1 for each friend you refer, plus lifetime commissions</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon-small">
+                    🎧
+                </div>
+                <div class="feature-text">
+                    <h4>24/7 Support</h4>
+                    <p>Our support team is always here to help you succeed</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon-small">
+                    📈
+                </div>
+                <div class="feature-text">
+                    <h4>Low Minimum</h4>
+                    <p>Cash out at just $5 - reach your first payout quickly</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="faq-section">
+        <h2 class="section-title">Common Questions</h2>
+        
+        <div class="faq-item">
+            <div class="faq-question">
+                ❓ 
+                How quickly will I get paid?
+            </div>
+            <div class="faq-answer">
+                Most payments are processed within 24-48 hours after you request a payout. First-time users may experience slightly longer processing times for security verification.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                ❓ 
+                How much can I realistically earn?
+            </div>
+            <div class="faq-answer">
+                Earnings vary based on your location, demographics, and time invested. Active users typically earn $20-100 per month spending 1-2 hours daily. Some high-value surveys can pay $5+ for 20 minutes of work.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                ❓ 
+                Is there a fee to join or withdraw?
+            </div>
+            <div class="faq-answer">
+                Joining Lexora is completely free. We don't charge any withdrawal fees either, though your payment processor (like PayPal) may have their own fees.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                ❓ 
+                What if I don't qualify for a survey?
+            </div>
+            <div class="faq-answer">
+                If you don't qualify, you'll usually still receive 5-10 cents for your time. Plus, there are always more surveys available to try.
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+        <h2>Ready to Start Earning?</h2>
+        <p>Join 1,523+ members already making money with Lexora</p>
+        <a href="index.html" class="cta-btn">
+            🚀 Get Started Now - It's Free!
+        </a>
+    </div>
+</div>
+
+<script>
+    // Mobile menu toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+    
+    mobileToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+</script>
+```
+
+</body>
+</html>
