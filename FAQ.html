@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Lexora</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.6; 
+            color: #333;
+            background: #f5f7fb;
+        }
+
+```
+    .header {
+        background: white;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+    
+    .nav-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #ffc107;
+        text-decoration: none;
+    }
+    
+    .nav-links {
+        display: flex;
+        gap: 2.5rem;
+        align-items: center;
+    }
+    
+    .nav-link {
+        color: #333;
+        text-decoration: none;
+        font-weight: 500;
+    }
+    
+    .nav-link:hover { color: #ffc107; }
+    
+    .login-btn {
+        background: #ffc107;
+        color: #333;
+        padding: 0.7rem 2rem;
+        border-radius: 25px;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    .hero {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 4rem 2rem;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+        opacity: 0.95;
+    }
+
+    .faq-container {
+        max-width: 900px;
+        margin: -3rem auto 5rem;
+        padding: 0 2rem;
+        position: relative;
+        z-index: 10;
+    }
+
+    .faq-item {
+        background: white;
+        margin-bottom: 1.5rem;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: transform 0.3s;
+    }
+
+    .faq-item:hover {
+        transform: translateY(-2px);
+    }
+
+    .faq-question {
+        padding: 1.8rem 2rem;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 1.1rem;
+        color: #333;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        user-select: none;
+    }
+
+    .faq-question:hover {
+        background: #f8f9fa;
+    }
+
+    .faq-icon {
+        color: #667eea;
+        font-size: 1.2rem;
+        transition: transform 0.3s;
+    }
+
+    .faq-item.active .faq-icon {
+        transform: rotate(180deg);
+    }
+
+    .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out, padding 0.3s;
+        padding: 0 2rem;
+        color: #666;
+        line-height: 1.8;
+    }
+
+    .faq-item.active .faq-answer {
+        max-height: 500px;
+        padding: 0 2rem 1.8rem;
+    }
+
+    .faq-answer strong {
+        color: #333;
+    }
+
+    .cta-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 4rem 2rem;
+        text-align: center;
+        color: white;
+    }
+
+    .cta-section h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .cta-btn {
+        background: #ffc107;
+        color: #333;
+        padding: 1.2rem 3rem;
+        border-radius: 50px;
+        font-size: 1.2rem;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 1rem;
+    }
+
+    @media (max-width: 768px) {
+        .hero h1 { font-size: 2rem; }
+        .nav-links { display: none; }
+    }
+</style>
+```
+
+</head>
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fas fa-coins"></i> LEXORA
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="how-it-works.html" class="nav-link">How It Works</a>
+                <a href="faq.html" class="nav-link active">FAQ</a>
+                <a href="index.html" class="login-btn">Get Started</a>
+            </div>
+        </nav>
+    </header>
+
+```
+<section class="hero">
+    <h1>Frequently Asked Questions</h1>
+    <p>Find answers to common questions about Lexora</p>
+</section>
+
+<div class="faq-container">
+    <div class="faq-item">
+        <div class="faq-question">
+            <span>How do I get started with Lexora?</span>
+            <i class="fas fa-chevron-down faq-icon"></i>
+        </div>
+        <div class="faq-answer">
+            Simply enter your email on the homepage and click "Send Magic Link". You'll receive an email with a secure login link. Click the link to access your dashboard and start earning immediately. No password required!
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">
+            <span>How much can I earn?</span>
+            <i class="fas fa-chevron-down faq-icon"></i>
+        </div>
+        <div class="faq-answer">
+            Earnings vary based on your activity level. On average, users earn:<br><br>
+            • <strong>Surveys:</strong> $0.50 - $5.00 per survey (5-20 minutes)<br>
+            • <strong>Video Ads:</strong> $0.01 - $0.10 per video (30 seconds)<br>
+            • <strong>Tasks:</strong> $0.10 - $2.00 per task<br><br>
+            Active users typically earn $20-100 per month spending 1-2 hours daily.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">
+            <span>When and how do I get paid?</span>
+            <i class="fas fa-chevron-down faq-icon"></i>
+        </div>
+        <div class="faq-answer">
+            You can request a payout once you reach the minimum of <strong>$5.00</strong>. We support PayPal, cryptocurrency, and bank transfers. Most payments are processed within <strong>24-48 hours</strong>. You'll receive an email confirmation when your payment is sent.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">
+            <span>Is Lexora free to join?</span>
+            <i class="fas fa-chevron-down faq-icon"></i>
+        </div>
+        <div class="faq-answer">
+            Yes, absolutely! Lexora is 100% free to join and use. We never charge any fees or require a credit card. You only need an email address to get started.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">
+            <span>What countries is Lexora available in?</span>
+            <i class="fas fa-chevron-down faq-icon"></i>
+        </div>
+        <div class="faq-answer">
+            Lexora is available worldwide! However, the number and type of available surveys and offers may vary by country. Users in the United States, Canada, United Kingdom, and Australia typically have the most opportunities.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">
+            <span>How does the referral program work?</span>
+            <i class="fas fa-chevron-down faq-icon"></i>
+        </div>
+        <div class="faq-answer">
+            Share your unique referral code with friends! When someone signs up using your code, you both receive a <strong>$1.00 bonus</strong>. Plus, you'll earn <strong>10% of their earnings</strong> for life (doesn't reduce their earnings). Find your referral code in your dashboard.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">
+            <span>Are my earnings taxable?</span>
+            <i class="fas fa-chevron-down faq-icon"></i>
+        </div>
+        <div class="faq-answer">
+            Yes, in most countries earnings from online platforms are considered taxable income. We recommend consulting with a tax professional in your country. Lexora will provide earning statements upon request to help with your tax filing.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">
+            <span>Why was my account suspended?</span>
+            <i class="fas fa-chevron-down faq-icon"></i>
+        </div>
+        <div class="faq-answer">
+            Accounts may be suspended for:<br>
+            • Using VPNs or proxy servers<br>
+            • Creating multiple accounts<br>
+            • Providing false information on surveys<br>
+            • Attempting to game the system<br><br>
+            If you believe your account was suspended in error, contact our support team at support@lexora.com.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">
+            <span>How long does it take to complete a survey?</span>
+            <i class="fas fa-chevron-down faq-icon"></i>
+        </div>
+        <div class="faq-answer">
+            Most surveys take between 5-20 minutes to complete. The estimated time and reward amount are displayed before you start each survey. Longer surveys typically pay more.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">
+            <span>What if I don't qualify for a survey?</span>
+            <i class="fas fa-chevron-down faq-icon"></i>
+        </div>
+        <div class="faq-answer">
+            Sometimes surveys are looking for specific demographics. If you don't qualify, don't worry! You'll usually receive a small credit (5-10 cents) for your time, and there are always more surveys available. Keep trying different ones.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">
+            <span>Is my personal information safe?</span>
+            <i class="fas fa-chevron-down faq-icon"></i>
+        </div>
+        <div class="faq-answer">
+            Yes! We take security seriously. Your data is encrypted and stored securely using industry-standard Firebase security. We never sell your personal information to third parties. Read our Privacy Policy for full details.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">
+            <span>Can I use Lexora on my mobile device?</span>
+            <i class="fas fa-chevron-down faq-icon"></i>
+        </div>
+        <div class="faq-answer">
+            Absolutely! Lexora works perfectly on smartphones and tablets. Simply access our website through your mobile browser. Our interface is fully responsive and optimized for mobile use.
+        </div>
+    </div>
+</div>
+
+<section class="cta-section">
+    <h2>Still Have Questions?</h2>
+    <p>Contact our support team - we're here to help!</p>
+    <a href="contact.html" class="cta-btn">Contact Support</a>
+</section>
+
+<script>
+    // FAQ accordion functionality
+    document.querySelectorAll('.faq-question').forEach(question => {
+        question.addEventListener('click', () => {
+            const item = question.parentElement;
+            const isActive = item.classList.contains('active');
+            
+            // Close all items
+            document.querySelectorAll('.faq-item').forEach(i => {
+                i.classList.remove('active');
+            });
+            
+            // Open clicked item if it wasn't active
+            if (!isActive) {
+                item.classList.add('active');
+            }
+        });
+    });
+</script>
+```
+
+</body>
+</html>
