@@ -85,3 +85,233 @@ exports.sendMagicLink = functions.https.onRequest(async (req, res) => {
     });
   }
 });
+// ============================================
+// OFFERWALL INTEGRATION - NEW CODE BELOW
+// ============================================
+
+// This function handles postbacks from AdGate Media, PixelPoint, and other providers
+exports.offerwallPostback = functions.https.onRequest(async (req, res) => {
+  // Enable CORS
+  res.set('Access-Control-Allow-Origin', '*');
+  res.set('Access-Control-Allow-Methods', 'GET, POST');
+  res.set('Access-Control-Allow-Headers', 'Content-Type');
+
+  if (req.method === 'OPTIONS') {
+    res.status(204).send('');
+    return;
+  }
+
+  try {
+    console.log('Postback received:', req.query);
+
+    // Extract parameters (these come from the provider)
+    const {
+      user_id,      // Your user's ID
+      amount,       // Amount earned (in cents or points)
+      offer_id,     // Offer/survey ID
+      payout,       // Your payout from provider
+      currency,     // Currency code
+      ip,           // User's IP
+      status,       // Completion status
+      secret        // Security key to verify authenticity
+    } = req.query;
+
+    // SECURITY: Verify the secret key matches your configured secret
+    const EXPECTED_SECRET = 'YOUR_SECRET_KEY_HERE'; // ← CHANGE THIS LATER!
+    if (secret !== EXPECTED_SECRET) {
+      console.error('Invalid secret key');
+      res.status(403).send('Invalid secret');
+      return;
+    }
+
+    // Validate required fields
+    if (!user_id || !amount) {
+      res.status(400).send('Missing required parameters');
+      return;
+    }
+
+    // Only credit if status is successful
+    if (status && status !== '1' && status !== 'completed') {
+      console.log('Offer not completed, status:', status);
+      res.status(200).send('OK');
+      return;
+    }
+
+    const db = admin.firestore();
+    const pointsToCredit = parseFloat(amount);
+
+    // Update user's balance
+    const userRef = db.collection('users').doc(user_id);
+    
+    await db.runTransaction(async (transaction) => {
+      const userDoc = await transaction.get(userRef);
+      
+      if (!userDoc.exists) {
+        // Create user if doesn't exist
+        transaction.set(userRef, {
+          email: user_id,
+          balance: pointsToCredit,
+          totalEarned: pointsToCredit,
+          createdAt: admin.firestore.FieldValue.serverTimestamp()
+        });
+      } else {
+        // Update existing user
+        const currentBalance = userDoc.data().balance || 0;
+        const currentTotal = userDoc.data().totalEarned || 0;
+        
+        transaction.update(userRef, {
+          balance: currentBalance + pointsToCredit,
+          totalEarned: currentTotal + pointsToCredit
+        });
+      }
+
+      // Record transaction
+      const transactionRef = db.collection('transactions').doc();
+      transaction.set(transactionRef, {
+        userId: user_id,
+        type: 'offer_completed',
+        amount: pointsToCredit,
+        offerId: offer_id || 'unknown',
+        provider: req.query.provider || 'adgate',
+        status: 'completed',
+        ip: ip || req.ip,
+        payout: parseFloat(payout || 0),
+        currency: currency || 'USD',
+        timestamp: admin.firestore.FieldValue.serverTimestamp(),
+        metadata: req.query
+      });
+    });
+
+    console.log(`Credited ${pointsToCredit} points to user ${user_id}`);
+    
+    // Return success (important for provider to mark as processed)
+    res.status(200).send('1'); // Most providers expect "1" for success
+    
+  } catch (error) {
+    console.error('Postback processing error:', error);
+    res.status(500).send('Error processing postback');
+  }
+});
+
+// Get user balance
+exports.getUserBalance = functions.https.onCall(async (data, context) => {
+  // Verify user is authenticated
+  if (!context.auth) {
+    throw new functions.https.HttpsError('unauthenticated', 'User must be authenticated');
+  }
+
+  const userId = context.auth.uid;
+  const db = admin.firestore();
+
+  try {
+    const userDoc = await db.collection('users').doc(userId).get();
+    
+    if (!userDoc.exists) {
+      return {
+        balance: 0,
+        totalEarned: 0
+      };
+    }
+
+    const userData = userDoc.data();
+    return {
+      balance: userData.balance || 0,
+      totalEarned: userData.totalEarned || 0,
+      email: userData.email
+    };
+  } catch (error) {
+    console.error('Error getting balance:', error);
+    throw new functions.https.HttpsError('internal', 'Failed to get balance');
+  }
+});
+
+// Get transaction history
+exports.getTransactions = functions.https.onCall(async (data, context) => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError('unauthenticated', 'User must be authenticated');
+  }
+
+  const userId = context.auth.uid;
+  const limit = data.limit || 50;
+  const db = admin.firestore();
+
+  try {
+    const transactionsSnapshot = await db.collection('transactions')
+      .where('userId', '==', userId)
+      .orderBy('timestamp', 'desc')
+      .limit(limit)
+      .get();
+
+    const transactions = [];
+    transactionsSnapshot.forEach(doc => {
+      transactions.push({
+        id: doc.id,
+        ...doc.data(),
+        timestamp: doc.data().timestamp?.toDate()
+      });
+    });
+
+    return { transactions };
+  } catch (error) {
+    console.error('Error getting transactions:', error);
+    throw new functions.https.HttpsError('internal', 'Failed to get transactions');
+  }
+});
+
+// Withdraw/payout request
+exports.requestPayout = functions.https.onCall(async (data, context) => {
+  if (!context.auth) {
+    throw new functions.https.HttpsError('unauthenticated', 'User must be authenticated');
+  }
+
+  const userId = context.auth.uid;
+  const { amount, method, details } = data;
+  const MINIMUM_PAYOUT = 5.00; // $5 minimum
+  const db = admin.firestore();
+
+  try {
+    const userRef = db.collection('users').doc(userId);
+    
+    const result = await db.runTransaction(async (transaction) => {
+      const userDoc = await transaction.get(userRef);
+      
+      if (!userDoc.exists) {
+        throw new Error('User not found');
+      }
+
+      const currentBalance = userDoc.data().balance || 0;
+
+      if (amount < MINIMUM_PAYOUT) {
+        throw new Error(`Minimum payout is $${MINIMUM_PAYOUT}`);
+      }
+
+      if (currentBalance < amount) {
+        throw new Error('Insufficient balance');
+      }
+
+      // Deduct from balance
+      transaction.update(userRef, {
+        balance: currentBalance - amount,
+        pendingPayout: (userDoc.data().pendingPayout || 0) + amount
+      });
+
+      // Create payout request
+      const payoutRef = db.collection('payouts').doc();
+      transaction.set(payoutRef, {
+        userId,
+        amount,
+        method,
+        details,
+        status: 'pending',
+        requestedAt: admin.firestore.FieldValue.serverTimestamp()
+      });
+
+      return { payoutId: payoutRef.id };
+    });
+
+    return result;
+  } catch (error) {
+    console.error('Payout error:', error);
+    throw new functions.https.HttpsError('internal', error.message);
+  }
+});
