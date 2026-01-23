@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
@@ -13,326 +14,391 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
-        body {
-            background: #f5f7fb;
-            min-height: 100vh;
-        }
+```
+    body {
+        background: #f5f7fb;
+        min-height: 100vh;
+    }
 
-        /* Top navbar – matches site */
-        .header-bar {
-            background: #ffffff;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-            padding: 1rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
+    /* Top navbar – matches site */
+    .header-bar {
+        background: #ffffff;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
 
-        .nav-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+    .nav-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
 
-        .nav-logo {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: #ffc107;
-            text-decoration: none;
-        }
+    .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #ffc107;
+        text-decoration: none;
+    }
 
-        .nav-logo i {
-            color: #ffc107;
-        }
+    .nav-logo i {
+        color: #ffc107;
+    }
 
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-        }
+    .nav-links {
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+    }
 
-        .nav-link {
-            color: #333;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.98rem;
-        }
+    .nav-link {
+        color: #333;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.98rem;
+    }
 
-        .nav-link:hover {
-            color: #ffc107;
-        }
+    .nav-link:hover {
+        color: #ffc107;
+    }
 
-        .nav-link.active {
-            color: #ffc107;
-            font-weight: 600;
-        }
+    .nav-link.active {
+        color: #ffc107;
+        font-weight: 600;
+    }
 
-        .logout-btn-nav {
-            background: #ff4757;
-            color: #fff;
-            border: none;
-            padding: 0.6rem 1.4rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
+    .logout-btn-nav {
+        background: #ff4757;
+        color: #fff;
+        border: none;
+        padding: 0.6rem 1.4rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
 
-        .logout-btn-nav:hover {
-            background: #ff3742;
-        }
+    .logout-btn-nav:hover {
+        background: #ff3742;
+    }
 
-        /* Main dashboard layout */
-        .dashboard-wrapper {
-            max-width: 1400px;
-            margin: 2rem auto 3rem;
-            padding: 0 2rem;
-        }
+    /* Main dashboard layout */
+    .dashboard-wrapper {
+        max-width: 1400px;
+        margin: 2rem auto 3rem;
+        padding: 0 2rem;
+    }
 
-        .page-title {
-            margin-bottom: 1.5rem;
-        }
+    .page-title {
+        margin-bottom: 1.5rem;
+    }
 
-        .page-title h1 {
-            font-size: 2rem;
-            font-weight: 700;
-            color: #222;
-        }
+    .page-title h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #222;
+    }
 
-        .page-title p {
-            color: #666;
-            margin-top: 0.25rem;
-        }
+    .page-title p {
+        color: #666;
+        margin-top: 0.25rem;
+    }
 
-        .top-summary {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1.2rem;
-            margin-bottom: 2rem;
-        }
+    .top-summary {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.2rem;
+        margin-bottom: 2rem;
+    }
 
-        .summary-card {
-            background: #ffffff;
-            border-radius: 14px;
-            padding: 1.4rem 1.6rem;
-            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
+    .summary-card {
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 1.4rem 1.6rem;
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
 
-        .summary-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-size: 1.2rem;
-        }
+    .summary-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 1.2rem;
+    }
 
-        .summary-icon.balance { background: #4caf50; }
-        .summary-icon.earned { background: #ff9800; }
-        .summary-icon.tasks { background: #3f51b5; }
+    .summary-icon.balance { background: #4caf50; }
+    .summary-icon.earned { background: #ff9800; }
+    .summary-icon.tasks { background: #3f51b5; }
 
-        .summary-text h3 {
-            font-size: 0.95rem;
-            color: #777;
-        }
+    .summary-text h3 {
+        font-size: 0.95rem;
+        color: #777;
+    }
 
-        .summary-text p {
-            font-size: 1.3rem;
-            font-weight: 700;
-            margin-top: 0.1rem;
-        }
+    .summary-text p {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-top: 0.1rem;
+    }
 
-        .summary-text small {
-            color: #999;
-            font-size: 0.8rem;
-        }
+    .summary-text small {
+        color: #999;
+        font-size: 0.8rem;
+    }
 
+    .grid-main {
+        display: grid;
+        grid-template-columns: 2fr 1.4fr;
+        gap: 1.5rem;
+    }
+
+    .card {
+        background: #ffffff;
+        border-radius: 14px;
+        padding: 1.6rem 1.8rem;
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .card h2 {
+        font-size: 1.2rem;
+        margin-bottom: 0.75rem;
+        color: #222;
+    }
+
+    .card p {
+        color: #666;
+        margin-bottom: 0.9rem;
+        font-size: 0.95rem;
+    }
+
+    /* Offerwall section */
+    .offerwall-container {
+        margin-top: 1rem;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #f8f9fa;
+        min-height: 500px;
+    }
+
+    .offerwall-container iframe {
+        width: 100%;
+        height: 600px;
+        border: none;
+        border-radius: 10px;
+    }
+
+    /* Quick actions */
+    .quick-actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 0.8rem;
+        margin-top: 0.5rem;
+    }
+
+    .quick-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.9rem 1rem;
+        border-radius: 999px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: #fff;
+    }
+
+    .quick-btn.ads { background: linear-gradient(45deg, #ff6b6b, #feca57); }
+    .quick-btn.surveys { background: linear-gradient(45deg, #42a5f5, #478ed1); }
+    .quick-btn.tasks { background: linear-gradient(45deg, #66bb6a, #43a047); }
+
+    .quick-btn:hover { opacity: 0.92; }
+
+    /* Tasks table */
+    .tasks-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    .tasks-table th,
+    .tasks-table td {
+        padding: 0.7rem 0.4rem;
+        text-align: left;
+    }
+
+    .tasks-table th {
+        color: #888;
+        border-bottom: 1px solid #eee;
+        font-weight: 600;
+    }
+
+    .tasks-table tr + tr td {
+        border-top: 1px solid #f2f2f2;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 0.25rem 0.7rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .badge-ads { background: rgba(255,193,7,0.15); color: #ff9800; }
+    .badge-survey { background: rgba(33,150,243,0.12); color: #2196f3; }
+    .badge-task { background: rgba(76,175,80,0.12); color: #4caf50; }
+
+    .badge-pending { background: rgba(255,152,0,0.12); color: #ff9800; }
+    .badge-completed { background: rgba(76,175,80,0.15); color: #388e3c; }
+
+    .link-btn {
+        border: none;
+        background: none;
+        color: #1976d2;
+        cursor: pointer;
+        font-weight: 500;
+        text-decoration: underline;
+        font-size: 0.86rem;
+    }
+
+    /* Recent activity */
+    .activity-list {
+        list-style: none;
+        margin-top: 0.7rem;
+        max-height: 400px;
+        overflow-y: auto;
+    }
+
+    .activity-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.55rem 0;
+        border-bottom: 1px solid #f1f1f1;
+        font-size: 0.9rem;
+    }
+
+    .activity-item:last-child {
+        border-bottom: none;
+    }
+
+    .activity-item span:nth-child(1) {
+        color: #555;
+    }
+
+    .activity-item span:nth-child(2) {
+        color: #4caf50;
+        font-weight: 600;
+    }
+
+    .activity-date {
+        font-size: 0.75rem;
+        color: #999;
+        display: block;
+        margin-top: 0.2rem;
+    }
+
+    /* Payout section */
+    .payout-section {
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #eee;
+    }
+
+    .payout-input {
+        width: 100%;
+        padding: 0.7rem;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        margin-bottom: 0.7rem;
+        font-size: 0.9rem;
+    }
+
+    .payout-btn {
+        width: 100%;
+        background: #4caf50;
+        color: white;
+        border: none;
+        padding: 0.8rem;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 0.95rem;
+    }
+
+    .payout-btn:hover {
+        background: #43a047;
+    }
+
+    .payout-btn:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+    }
+
+    /* Auth states */
+    .loading {
+        text-align: center;
+        padding: 70px 20px;
+        color: #666;
+    }
+
+    .loading-spinner {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #667eea;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 15px;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    .error-box {
+        background: #ff4757;
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        margin: 80px auto;
+        max-width: 480px;
+    }
+
+    .login-link {
+        color: white;
+        text-decoration: underline;
+        margin-top: 10px;
+        display: inline-block;
+    }
+
+    @media (max-width: 900px) {
         .grid-main {
-            display: grid;
-            grid-template-columns: 2fr 1.4fr;
-            gap: 1.5rem;
+            grid-template-columns: 1fr;
         }
+    }
+</style>
+```
 
-        .card {
-            background: #ffffff;
-            border-radius: 14px;
-            padding: 1.6rem 1.8rem;
-            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
-        }
-
-        .card h2 {
-            font-size: 1.2rem;
-            margin-bottom: 0.75rem;
-            color: #222;
-        }
-
-        .card p {
-            color: #666;
-            margin-bottom: 0.9rem;
-            font-size: 0.95rem;
-        }
-
-        /* Quick actions */
-        .quick-actions {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 0.8rem;
-            margin-top: 0.5rem;
-        }
-
-        .quick-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            padding: 0.9rem 1rem;
-            border-radius: 999px;
-            border: none;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.95rem;
-            color: #fff;
-        }
-
-        .quick-btn.ads { background: linear-gradient(45deg, #ff6b6b, #feca57); }
-        .quick-btn.surveys { background: linear-gradient(45deg, #42a5f5, #478ed1); }
-        .quick-btn.tasks { background: linear-gradient(45deg, #66bb6a, #43a047); }
-
-        .quick-btn:hover { opacity: 0.92; }
-
-        /* Tasks table */
-        .tasks-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 0.5rem;
-            font-size: 0.9rem;
-        }
-
-        .tasks-table th,
-        .tasks-table td {
-            padding: 0.7rem 0.4rem;
-            text-align: left;
-        }
-
-        .tasks-table th {
-            color: #888;
-            border-bottom: 1px solid #eee;
-            font-weight: 600;
-        }
-
-        .tasks-table tr + tr td {
-            border-top: 1px solid #f2f2f2;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 0.25rem 0.7rem;
-            border-radius: 999px;
-            font-size: 0.75rem;
-            font-weight: 600;
-        }
-
-        .badge-ads { background: rgba(255,193,7,0.15); color: #ff9800; }
-        .badge-survey { background: rgba(33,150,243,0.12); color: #2196f3; }
-        .badge-task { background: rgba(76,175,80,0.12); color: #4caf50; }
-
-        .badge-pending { background: rgba(255,152,0,0.12); color: #ff9800; }
-        .badge-completed { background: rgba(76,175,80,0.15); color: #388e3c; }
-
-        .link-btn {
-            border: none;
-            background: none;
-            color: #1976d2;
-            cursor: pointer;
-            font-weight: 500;
-            text-decoration: underline;
-            font-size: 0.86rem;
-        }
-
-        /* Recent activity */
-        .activity-list {
-            list-style: none;
-            margin-top: 0.7rem;
-        }
-
-        .activity-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0.55rem 0;
-            border-bottom: 1px solid #f1f1f1;
-            font-size: 0.9rem;
-        }
-
-        .activity-item:last-child {
-            border-bottom: none;
-        }
-
-        .activity-item span:nth-child(1) {
-            color: #555;
-        }
-
-        .activity-item span:nth-child(2) {
-            color: #4caf50;
-            font-weight: 600;
-        }
-
-        /* Auth states */
-        .loading {
-            text-align: center;
-            padding: 70px 20px;
-            color: #666;
-        }
-
-        .loading-spinner {
-            border: 4px solid #f3f3f3;
-            border-top: 4px solid #667eea;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 15px;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .error-box {
-            background: #ff4757;
-            color: white;
-            padding: 20px;
-            border-radius: 10px;
-            text-align: center;
-            margin: 80px auto;
-            max-width: 480px;
-        }
-
-        .login-link {
-            color: white;
-            text-decoration: underline;
-            margin-top: 10px;
-            display: inline-block;
-        }
-
-        @media (max-width: 900px) {
-            .grid-main {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
 </head>
 <body>
     <!-- Loading State -->
@@ -341,214 +407,300 @@
         <p>Checking your account...</p>
     </div>
 
-    <!-- Error State -->
-    <div class="error-box" id="error" style="display:none;">
-        <h2>Authentication required</h2>
-        <p id="errorMessage"></p>
-        <a href="index.html" class="login-link">Return to login</a>
+```
+<!-- Error State -->
+<div class="error-box" id="error" style="display:none;">
+    <h2>Authentication required</h2>
+    <p id="errorMessage"></p>
+    <a href="index.html" class="login-link">Return to login</a>
+</div>
+
+<!-- Dashboard -->
+<header class="header-bar" id="navHeader" style="display:none;">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+            <i class="fas fa-coins"></i> LEXORA
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="dashboard.html" class="nav-link active">Dashboard</a>
+            <span class="nav-link" id="userEmail"></span>
+            <button class="logout-btn-nav" id="logoutBtn">Logout</button>
+        </div>
+    </div>
+</header>
+
+<main class="dashboard-wrapper" id="dashboard" style="display:none;">
+    <div class="page-title">
+        <h1>Your Earnings Dashboard</h1>
+        <p>Complete surveys, watch ads, and earn rewards. Your balance updates automatically!</p>
     </div>
 
-    <!-- Dashboard -->
-    <header class="header-bar" id="navHeader" style="display:none;">
-        <div class="nav-container">
-            <a href="index.html" class="nav-logo">
-                <i class="fas fa-coins"></i> LEXORA
-            </a>
-            <div class="nav-links">
-                <a href="index.html" class="nav-link">Home</a>
-                <a href="dashboard.html" class="nav-link active">Dashboard</a>
-                <span class="nav-link" id="userEmail"></span>
-                <button class="logout-btn-nav" id="logoutBtn">Logout</button>
+    <!-- Summary cards -->
+    <section class="top-summary">
+        <div class="summary-card">
+            <div class="summary-icon balance"><i class="fas fa-wallet"></i></div>
+            <div class="summary-text">
+                <h3>Current Balance</h3>
+                <p>$<span id="balanceAmount">0.00</span></p>
+                <small>Available for withdrawal</small>
             </div>
         </div>
-    </header>
-
-    <main class="dashboard-wrapper" id="dashboard" style="display:none;">
-        <div class="page-title">
-            <h1>Your Earnings Dashboard</h1>
-            <p>Watch ads, answer surveys, and complete mini tasks to grow your balance. When you get paid from partners, you can pay your users from here.</p>
+        <div class="summary-card">
+            <div class="summary-icon earned"><i class="fas fa-coins"></i></div>
+            <div class="summary-text">
+                <h3>Total Earned</h3>
+                <p>$<span id="totalEarned">0.00</span></p>
+                <small>Lifetime earnings</small>
+            </div>
         </div>
+        <div class="summary-card">
+            <div class="summary-icon tasks"><i class="fas fa-list-check"></i></div>
+            <div class="summary-text">
+                <h3>Tasks Completed</h3>
+                <p><span id="completedCount">0</span></p>
+                <small>Surveys, ads & offers</small>
+            </div>
+        </div>
+    </section>
 
-        <!-- Summary cards -->
-        <section class="top-summary">
-            <div class="summary-card">
-                <div class="summary-icon balance"><i class="fas fa-wallet"></i></div>
-                <div class="summary-text">
-                    <h3>Current Balance</h3>
-                    <p>$0.00</p>
-                    <small>Amount you plan to pay users</small>
+    <section class="grid-main">
+        <!-- Left: Offerwall -->
+        <article class="card">
+            <h2>🎯 Available Earning Opportunities</h2>
+            <p>Complete surveys and offers below. Your balance updates automatically when you finish!</p>
+
+            <div class="offerwall-container" id="offerwallContainer">
+                <div class="loading">
+                    <div class="loading-spinner"></div>
+                    <p>Loading earning opportunities...</p>
                 </div>
             </div>
-            <div class="summary-card">
-                <div class="summary-icon earned"><i class="fas fa-coins"></i></div>
-                <div class="summary-text">
-                    <h3>Total Earned from Networks</h3>
-                    <p>$0.00</p>
-                    <small>From surveys, ads & offerwalls you use</small>
-                </div>
+        </article>
+
+        <!-- Right: activity & payout -->
+        <aside class="card">
+            <h2>💰 Recent Activity</h2>
+            <p>Your latest completed tasks and earnings</p>
+            <ul class="activity-list" id="activityList">
+                <li class="activity-item">
+                    <span>No activity yet. Start earning above!</span>
+                    <span></span>
+                </li>
+            </ul>
+
+            <!-- Payout Section -->
+            <div class="payout-section">
+                <h2>💳 Request Payout</h2>
+                <p>Minimum withdrawal: $5.00</p>
+                
+                <input type="number" 
+                       id="payoutAmount" 
+                       class="payout-input" 
+                       placeholder="Amount ($)"
+                       min="5"
+                       step="0.01">
+                
+                <select id="payoutMethod" class="payout-input">
+                    <option value="">Select Payment Method</option>
+                    <option value="paypal">PayPal</option>
+                    <option value="crypto">Cryptocurrency</option>
+                    <option value="bank">Bank Transfer</option>
+                </select>
+                
+                <input type="text" 
+                       id="payoutDetails" 
+                       class="payout-input" 
+                       placeholder="PayPal email / Wallet address">
+                
+                <button class="payout-btn" onclick="requestPayout()">Request Payout</button>
             </div>
-            <div class="summary-card">
-                <div class="summary-icon tasks"><i class="fas fa-list-check"></i></div>
-                <div class="summary-text">
-                    <h3>Tasks Completed</h3>
-                    <p>0</p>
-                    <small>Ads watched + surveys + mini tasks</small>
-                </div>
-            </div>
-        </section>
+        </aside>
+    </section>
+</main>
 
-        <section class="grid-main">
-            <!-- Left: tasks -->
-            <article class="card">
-                <h2>Available Earning Tasks</h2>
-                <p>Start with any option below. These buttons should lead to the original sites (survey networks, ad platforms, offerwalls) that pay you. Then you credit your users manually.</p>
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-functions-compat.js"></script>
 
-                <div class="quick-actions">
-                    <button class="quick-btn ads" onclick="showAdsterraAd()">
-    <i class="fas fa-tv"></i> Watch Ads
-</button>
+<script>
+    // Firebase config
+    const firebaseConfig = {
+        apiKey: "AIzaSyAhuZ-9s6Atgl804ijzOjoDrW3bznODHg0",
+        authDomain: "lexorasite.firebaseapp.com",
+        projectId: "lexorasite",
+        storageBucket: "lexorasite.firebasestorage.app",
+        messagingSenderId: "547338465904",
+        appId: "1:547338465904:web:28a41ac22e86c593fdbab5",
+        measurementId: "G-X3RBR8FKXL"
+    };
 
-                    <!-- Hidden Adsterra area -->
-<div id="adsterraZone" style="margin-top:1rem; display:none;"></div> 
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const functions = firebase.functions();
+    const db = firebase.firestore();
 
-                    <button class="quick-btn surveys" onclick="openExternal('SURVEYS')">
-                        <i class="fas fa-clipboard-list"></i> Take Surveys
-                    </button>
-                    <button class="quick-btn tasks" onclick="openExternal('TASKS')">
-                        <i class="fas fa-bolt"></i> Mini Tasks
-                    </button>
-                </div>
+    const loadingEl = document.getElementById('loading');
+    const errorEl = document.getElementById('error');
+    const dashboardEl = document.getElementById('dashboard');
+    const navHeaderEl = document.getElementById('navHeader');
+    const userEmailEl = document.getElementById('userEmail');
+    const errorMessageEl = document.getElementById('errorMessage');
+    const logoutBtn = document.getElementById('logoutBtn');
 
-                <table class="tasks-table">
-                    <thead>
-                        <tr>
-                            <th>Task</th>
-                            <th>Type</th>
-                            <th>Est. Reward</th>
-                            <th>Status</th>
-                            <th></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>30‑sec Rewarded Video</td>
-                            <td><span class="badge badge-ads">Ad</span></td>
-                            <td>$0.01</td>
-                            <td><span class="badge badge-pending">Available</span></td>
-                            <td><button class="link-btn" onclick="openExternal('ADS')">Start</button></td>
-                        </tr>
-                        <tr>
-                            <td>Profile Survey (5 min)</td>
-                            <td><span class="badge badge-survey">Survey</span></td>
-                            <td>$0.20</td>
-                            <td><span class="badge badge-pending">Available</span></td>
-                            <td><button class="link-btn" onclick="openExternal('SURVEYS')">Start</button></td>
-                        </tr>
-                        <tr>
-                            <td>Simple Mini Task</td>
-                            <td><span class="badge badge-task">Task</span></td>
-                            <td>$0.05</td>
-                            <td><span class="badge badge-pending">Available</span></td>
-                            <td><button class="link-btn" onclick="openExternal('TASKS')">Start</button></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </article>
+    let currentUser = null;
 
-            <!-- Right: activity -->
-            <aside class="card">
-                <h2>Recent Activity</h2>
-                <p>When users complete tasks, you can log them here later (or connect to a database in the future).</p>
-                <ul class="activity-list">
-                    <li class="activity-item">
-                        <span>No activity yet. Start a task to see history here.</span>
-                        <span></span>
-                    </li>
-                </ul>
-            </aside>
-        </section>
-    </main>
+    function showError(message) {
+        loadingEl.style.display = 'none';
+        dashboardEl.style.display = 'none';
+        navHeaderEl.style.display = 'none';
+        errorEl.style.display = 'block';
+        errorMessageEl.textContent = message;
+    }
 
-    <!-- Firebase compat SDKs (same as your current file) -->
-    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.14.0/firebase-auth-compat.js"></script>
+    // Logout
+    logoutBtn.addEventListener('click', () => {
+        auth.signOut().then(() => {
+            window.location.href = 'index.html';
+        });
+    });
 
-    <script>
-        // IMPORTANT: same config as other pages
-        const firebaseConfig = {
-            apiKey: "AIzaSyAhuZ-9s6Atgl804ijzOjoDrW3bznODHg0",
-            authDomain: "lexorasite.firebaseapp.com",
-            projectId: "lexorasite",
-            storageBucket: "lexorasite.firebasestorage.app",
-            messagingSenderId: "547338465904",
-            appId: "1:547338465904:web:28a41ac22e86c593fdbab5",
-            measurementId: "G-X3RBR8FKXL"
-        };
-
-        firebase.initializeApp(firebaseConfig);
-        const auth = firebase.auth();
-
-        const loadingEl = document.getElementById('loading');
-        const errorEl = document.getElementById('error');
-        const dashboardEl = document.getElementById('dashboard');
-        const navHeaderEl = document.getElementById('navHeader');
-        const userEmailEl = document.getElementById('userEmail');
-        const errorMessageEl = document.getElementById('errorMessage');
-        const logoutBtn = document.getElementById('logoutBtn');
-
-        function showError(message) {
+    // Auth state
+    auth.onAuthStateChanged(async (user) => {
+        if (user) {
+            currentUser = user;
             loadingEl.style.display = 'none';
-            dashboardEl.style.display = 'none';
-            navHeaderEl.style.display = 'none';
-            errorEl.style.display = 'block';
-            errorMessageEl.textContent = message;
+            errorEl.style.display = 'none';
+            dashboardEl.style.display = 'block';
+            navHeaderEl.style.display = 'block';
+            userEmailEl.textContent = user.email || 'User';
+            
+            // Load user data
+            await loadUserData();
+            loadOfferwall();
+        } else {
+            showError('You are not signed in. Please login with a magic link first.');
         }
+    });
 
-        // Keep your logout behaviour
-        logoutBtn.addEventListener('click', () => {
-            auth.signOut().then(() => {
-                window.location.href = 'index.html';
-            });
-        });
-
-        // Magic-link auth state check (unchanged logic)
-        auth.onAuthStateChanged(user => {
-            if (user) {
-                loadingEl.style.display = 'none';
-                errorEl.style.display = 'none';
-                dashboardEl.style.display = 'block';
-                navHeaderEl.style.display = 'block';
-                userEmailEl.textContent = user.email || 'User';
-            } else {
-                showError('You are not signed in. Please login with a magic link first.');
-            }
-        });
-
-        // External links placeholders – put your real earning URLs here
-        function openExternal(type) {
-            // Replace with real URLs from the networks that pay you
-            if (type === 'ADS') {
-                window.open('https://example-ads-network.com', '_blank');
-            } else if (type === 'SURVEYS') {
-                window.open('https://example-survey-network.com', '_blank');
-            } else if (type === 'TASKS') {
-                window.open('https://example-mini-tasks.com', '_blank');
-            }
+    // Load user balance and stats
+    async function loadUserData() {
+        try {
+            const getUserBalance = functions.httpsCallable('getUserBalance');
+            const result = await getUserBalance();
+            
+            document.getElementById('balanceAmount').textContent = result.data.balance.toFixed(2);
+            document.getElementById('totalEarned').textContent = result.data.totalEarned.toFixed(2);
+            
+            await loadTransactions();
+        } catch (error) {
+            console.error('Error loading user data:', error);
+            // Show default values if function doesn't exist yet
+            document.getElementById('balanceAmount').textContent = '0.00';
+            document.getElementById('totalEarned').textContent = '0.00';
         }
-       function showAdsterraAd() {
-  const zone = document.getElementById('adsterraZone');
-  zone.style.display = 'block';
+    }
 
-  // only add the script once
-  if (!zone.dataset.loaded) {
-    const s = document.createElement('script');
-    s.type = 'text/javascript';
-    s.src = '//pl28188477.effectivegatecpm.com/25/3f/5a/253f5a456428803109db93f7918a8efe.js';
-    zone.appendChild(s);
-    zone.dataset.loaded = 'true';
-  }
-}
+    // Load transaction history
+    async function loadTransactions() {
+        try {
+            const getTransactions = functions.httpsCallable('getTransactions');
+            const result = await getTransactions({ limit: 10 });
+            
+            const container = document.getElementById('activityList');
+            
+            if (!result.data.transactions || result.data.transactions.length === 0) {
+                container.innerHTML = '<li class="activity-item"><span>No activity yet. Complete offers to start earning!</span><span></span></li>';
+                document.getElementById('completedCount').textContent = '0';
+                return;
+            }
+            
+            container.innerHTML = result.data.transactions.map(tx => `
+                <li class="activity-item">
+                    <span>
+                        ${tx.type === 'offer_completed' ? '✅ Offer Completed' : '💸 Payout'}
+                        <span class="activity-date">${new Date(tx.timestamp).toLocaleString()}</span>
+                    </span>
+                    <span>+$${tx.amount.toFixed(2)}</span>
+                </li>
+            `).join('');
+            
+            document.getElementById('completedCount').textContent = result.data.transactions.length;
+        } catch (error) {
+            console.error('Error loading transactions:', error);
+        }
+    }
 
-    </script>
+    // Load offerwall
+    function loadOfferwall() {
+        const container = document.getElementById('offerwallContainer');
+        const userId = currentUser.uid;
+        
+        // IMPORTANT: Replace these with YOUR actual Publisher IDs when approved!
+        // AdGate Media - Replace 'YOUR_ADGATE_ID' with your actual ID
+        const adgateUrl = `https://wall.adgaterewards.com/YOUR_ADGATE_ID/${userId}`;
+        
+        // PixelPoint - Uncomment and replace when approved
+        // const pixelpointUrl = `https://wall.pixelpointmedia.com/wall/YOUR_PIXELPOINT_ID/${userId}`;
+        
+        container.innerHTML = `
+            <iframe src="${adgateUrl}" 
+                    width="100%" 
+                    height="600" 
+                    frameborder="0">
+            </iframe>
+        `;
+    }
+
+    // Request payout
+    async function requestPayout() {
+        const amount = parseFloat(document.getElementById('payoutAmount').value);
+        const method = document.getElementById('payoutMethod').value;
+        const details = document.getElementById('payoutDetails').value;
+        
+        if (!amount || amount < 5) {
+            alert('Minimum payout is $5.00');
+            return;
+        }
+        
+        if (!method) {
+            alert('Please select a payment method');
+            return;
+        }
+        
+        if (!details) {
+            alert('Please enter your payment details');
+            return;
+        }
+        
+        try {
+            const requestPayoutFunc = functions.httpsCallable('requestPayout');
+            await requestPayoutFunc({ amount, method, details });
+            
+            alert('Payout request submitted successfully! We will process it within 24-48 hours.');
+            
+            // Clear form
+            document.getElementById('payoutAmount').value = '';
+            document.getElementById('payoutDetails').value = '';
+            document.getElementById('payoutMethod').value = '';
+            
+            await loadUserData();
+        } catch (error) {
+            alert('Error requesting payout: ' + error.message);
+            console.error('Payout error:', error);
+        }
+    }
+
+    // Auto-refresh balance every 30 seconds
+    setInterval(() => {
+        if (currentUser) {
+            loadUserData();
+        }
+    }, 30000);
+</script>
+```
+
 </body>
 </html>
