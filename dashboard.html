@@ -583,27 +583,29 @@
 
     // Load offerwall
     function loadOfferwall() {
-        const container = document.getElementById('offerwallContainer');
-        const userId = currentUser.uid;
-        
-        // IMPORTANT: Replace 'YOUR_ADGATE_ID' with your actual Publisher ID when approved!
-        const adgateUrl = `https://wall.adgaterewards.com/YOUR_ADGATE_ID/${userId}`;
-        
-        // Check if still using placeholder
-        if (adgateUrl.includes('YOUR_ADGATE_ID')) {
-            // Show setup message (already displayed by default)
-            return;
-        }
-        
-        // If Publisher ID is set, show the offerwall
-        container.innerHTML = `
-            <iframe src="${adgateUrl}" 
-                    width="100%" 
-                    height="600" 
-                    frameborder="0">
-            </iframe>
-        `;
-    }
+    const container = document.getElementById('offerwallContainer');
+    const userId = currentUser.uid;
+    const userEmail = currentUser.email;
+    
+    // CPX Research Configuration
+    const cpxAppId = '31088'; // Your App ID
+    const cpxUserId = userId;
+    
+    // Build CPX Research URL
+    const cpxUrl = `https://offers.cpx-research.com/index.php?app_id=${cpxAppId}&ext_user_id=${cpxUserId}&email=${encodeURIComponent(userEmail)}&username=${encodeURIComponent(userEmail)}&subid_1=lexora`;
+    
+    // Display the offerwall
+    container.innerHTML = `
+        <iframe src="${cpxUrl}" 
+                width="100%" 
+                height="600" 
+                frameborder="0"
+                allow="payment"
+                style="border-radius: 10px;">
+        </iframe>
+    `;
+}
+
 
     // Request payout
     async function requestPayout() {
