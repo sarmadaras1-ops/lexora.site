@@ -5,7 +5,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Dashboard - Lexora</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         * {
             margin: 0;
@@ -47,10 +46,6 @@
         font-weight: 700;
         color: #ffc107;
         text-decoration: none;
-    }
-
-    .nav-logo i {
-        color: #ffc107;
     }
 
     .nav-links {
@@ -137,7 +132,7 @@
         align-items: center;
         justify-content: center;
         color: #fff;
-        font-size: 1.2rem;
+        font-size: 1.5rem;
     }
 
     .summary-icon.balance { background: #4caf50; }
@@ -201,81 +196,30 @@
         border-radius: 10px;
     }
 
-    /* Quick actions */
-    .quick-actions {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-        gap: 0.8rem;
-        margin-top: 0.5rem;
+    /* Setup message */
+    .setup-message {
+        padding: 3rem 2rem;
+        text-align: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 15px;
     }
 
-    .quick-btn {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-        padding: 0.9rem 1rem;
-        border-radius: 999px;
-        border: none;
-        cursor: pointer;
-        font-weight: 600;
-        font-size: 0.95rem;
-        color: #fff;
+    .setup-message h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
     }
 
-    .quick-btn.ads { background: linear-gradient(45deg, #ff6b6b, #feca57); }
-    .quick-btn.surveys { background: linear-gradient(45deg, #42a5f5, #478ed1); }
-    .quick-btn.tasks { background: linear-gradient(45deg, #66bb6a, #43a047); }
-
-    .quick-btn:hover { opacity: 0.92; }
-
-    /* Tasks table */
-    .tasks-table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 0.5rem;
-        font-size: 0.9rem;
+    .setup-message p {
+        color: rgba(255,255,255,0.9);
+        margin-bottom: 0.5rem;
     }
 
-    .tasks-table th,
-    .tasks-table td {
-        padding: 0.7rem 0.4rem;
-        text-align: left;
-    }
-
-    .tasks-table th {
-        color: #888;
-        border-bottom: 1px solid #eee;
-        font-weight: 600;
-    }
-
-    .tasks-table tr + tr td {
-        border-top: 1px solid #f2f2f2;
-    }
-
-    .badge {
-        display: inline-block;
-        padding: 0.25rem 0.7rem;
-        border-radius: 999px;
-        font-size: 0.75rem;
-        font-weight: 600;
-    }
-
-    .badge-ads { background: rgba(255,193,7,0.15); color: #ff9800; }
-    .badge-survey { background: rgba(33,150,243,0.12); color: #2196f3; }
-    .badge-task { background: rgba(76,175,80,0.12); color: #4caf50; }
-
-    .badge-pending { background: rgba(255,152,0,0.12); color: #ff9800; }
-    .badge-completed { background: rgba(76,175,80,0.15); color: #388e3c; }
-
-    .link-btn {
-        border: none;
-        background: none;
-        color: #1976d2;
-        cursor: pointer;
-        font-weight: 500;
-        text-decoration: underline;
-        font-size: 0.86rem;
+    .setup-message code {
+        background: rgba(255,255,255,0.2);
+        padding: 0.3rem 0.6rem;
+        border-radius: 5px;
+        font-family: monospace;
     }
 
     /* Recent activity */
@@ -419,7 +363,7 @@
 <header class="header-bar" id="navHeader" style="display:none;">
     <div class="nav-container">
         <a href="index.html" class="nav-logo">
-            <i class="fas fa-coins"></i> LEXORA
+            💰 LEXORA
         </a>
         <div class="nav-links">
             <a href="index.html" class="nav-link">Home</a>
@@ -439,7 +383,7 @@
     <!-- Summary cards -->
     <section class="top-summary">
         <div class="summary-card">
-            <div class="summary-icon balance"><i class="fas fa-wallet"></i></div>
+            <div class="summary-icon balance">💵</div>
             <div class="summary-text">
                 <h3>Current Balance</h3>
                 <p>$<span id="balanceAmount">0.00</span></p>
@@ -447,7 +391,7 @@
             </div>
         </div>
         <div class="summary-card">
-            <div class="summary-icon earned"><i class="fas fa-coins"></i></div>
+            <div class="summary-icon earned">💰</div>
             <div class="summary-text">
                 <h3>Total Earned</h3>
                 <p>$<span id="totalEarned">0.00</span></p>
@@ -455,7 +399,7 @@
             </div>
         </div>
         <div class="summary-card">
-            <div class="summary-icon tasks"><i class="fas fa-list-check"></i></div>
+            <div class="summary-icon tasks">✅</div>
             <div class="summary-text">
                 <h3>Tasks Completed</h3>
                 <p><span id="completedCount">0</span></p>
@@ -471,9 +415,13 @@
             <p>Complete surveys and offers below. Your balance updates automatically when you finish!</p>
 
             <div class="offerwall-container" id="offerwallContainer">
-                <div class="loading">
-                    <div class="loading-spinner"></div>
-                    <p>Loading earning opportunities...</p>
+                <div class="setup-message">
+                    <h3>⚙️ Offerwall Setup Required</h3>
+                    <p><strong>To enable earning opportunities:</strong></p>
+                    <p>1. Get approved by AdGate Media or PixelPoint</p>
+                    <p>2. Replace <code>YOUR_ADGATE_ID</code> on line 330 with your Publisher ID</p>
+                    <p>3. Deploy Firebase Functions (see QUICK_START.md)</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem;">Once set up, users will see surveys and tasks here!</p>
                 </div>
             </div>
         </article>
@@ -638,13 +586,16 @@
         const container = document.getElementById('offerwallContainer');
         const userId = currentUser.uid;
         
-        // IMPORTANT: Replace these with YOUR actual Publisher IDs when approved!
-        // AdGate Media - Replace 'YOUR_ADGATE_ID' with your actual ID
+        // IMPORTANT: Replace 'YOUR_ADGATE_ID' with your actual Publisher ID when approved!
         const adgateUrl = `https://wall.adgaterewards.com/YOUR_ADGATE_ID/${userId}`;
         
-        // PixelPoint - Uncomment and replace when approved
-        // const pixelpointUrl = `https://wall.pixelpointmedia.com/wall/YOUR_PIXELPOINT_ID/${userId}`;
+        // Check if still using placeholder
+        if (adgateUrl.includes('YOUR_ADGATE_ID')) {
+            // Show setup message (already displayed by default)
+            return;
+        }
         
+        // If Publisher ID is set, show the offerwall
         container.innerHTML = `
             <iframe src="${adgateUrl}" 
                     width="100%" 
@@ -700,7 +651,6 @@
         }
     }, 30000);
 </script>
-```
 
 </body>
 </html>
