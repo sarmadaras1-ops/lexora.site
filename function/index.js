@@ -315,3 +315,90 @@ exports.requestPayout = functions.https.onCall(async (data, context) => {
     throw new functions.https.HttpsError('internal', error.message);
   }
 });
+
+// ===============================================
+// OFFERWALL POSTBACK HANDLER FOR CPX RESEARCH
+// ===============================================
+exports.offerwallPostback = functions.https.onRequest(async (req, res) => {
+  res.set('Access-Control-Allow-Origin', '*');
+  res.set('Access-Control-Allow-Methods', 'GET, POST');
+  res.set('Access-Control-Allow-Headers', 'Content-Type');
+
+  if (req.method === 'OPTIONS') {
+    res.status(204).send('');
+    return;
+  }
+
+  try {
+    console.log('Postback received:', req.query);
+
+    // Extract CPX Research parameters
+    const {
+      user_id,
+      trans_id,
+      currency_amount,
+      reward_amount,
+      survey_id,
+      status
+    } = req.query;
+
+    // Validate required fields
+    if (!user_id || !reward_amount) {
+      res.status(400).send('Missing required parameters');
+      return;
+    }
+
+    const db = admin.firestore();
+    const pointsToCredit = parseFloat(reward_amount);
+
+    // Update user's balance in Firestore
+    const userRef = db.collection('users').doc(user_id);
+    
+    await db.runTransaction(async (transaction) => {
+      const userDoc = await transaction.get(userRef);
+      
+      if (!userDoc.exists) {
+        // Create user if doesn't exist
+        transaction.set(userRef, {
+          userId: user_id,
+          balance: pointsToCredit,
+          totalEarned: pointsToCredit,
+          createdAt: admin.firestore.FieldValue.serverTimestamp()
+        });
+      } else {
+        // Update existing user
+        const currentBalance = userDoc.data().balance || 0;
+        const currentTotal = userDoc.data().totalEarned || 0;
+        
+        transaction.update(userRef, {
+          balance: currentBalance + pointsToCredit,
+          totalEarned: currentTotal + pointsToCredit
+        });
+      }
+
+      // Record transaction in transactions collection
+      const transactionRef = db.collection('transactions').doc();
+      transaction.set(transactionRef, {
+        userId: user_id,
+        type: 'cpx_survey_completed',
+        amount: pointsToCredit,
+        surveyId: survey_id || 'unknown',
+        transactionId: trans_id || 'unknown',
+        provider: 'cpx_research',
+        status: status || 'completed',
+        currencyAmount: parseFloat(currency_amount || 0),
+        timestamp: admin.firestore.FieldValue.serverTimestamp(),
+        metadata: req.query
+      });
+    });
+
+    console.log(`CPX Research: Credited ${pointsToCredit} points to user ${user_id}`);
+    
+    // Return success response
+    res.status(200).send('1');
+    
+  } catch (error) {
+    console.error('CPX Research postback error:', error);
+    res.status(500).send('Error processing postback');
+  }
+});
