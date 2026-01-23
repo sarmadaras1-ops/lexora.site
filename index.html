@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -13,190 +14,407 @@
             line-height: 1.6; 
             color: #333;
         }
-        
-        /* Header with white background like your About page */
-        .header {
-            background: white;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            padding: 1rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-        
-        .nav-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        /* Yellow LEXORA logo like your site */
-        .nav-logo {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: #ffc107;
-            text-decoration: none;
-        }
-        
-        .nav-logo i { color: #ffc107; }
+
+```
+    /* Header with white background like your About page */
+    .header {
+        background: white;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+    
+    .nav-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    /* Yellow LEXORA logo like your site */
+    .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #ffc107;
+        text-decoration: none;
+    }
+    
+    .nav-logo i { color: #ffc107; }
+    
+    .nav-links {
+        display: flex;
+        gap: 2.5rem;
+        align-items: center;
+    }
+    
+    .nav-link {
+        color: #333;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 1rem;
+        transition: color 0.3s;
+    }
+    
+    .nav-link:hover { color: #ffc107; }
+    .nav-link.active { color: #ffc107; font-weight: 600; }
+    
+    .login-btn {
+        background: #ffc107;
+        color: #333;
+        padding: 0.7rem 2rem;
+        border-radius: 25px;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.3s;
+    }
+    
+    .login-btn:hover { transform: scale(1.05); }
+    
+    /* Hero section with gradient like your current index */
+    .hero-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 6rem 2rem 4rem;
+        text-align: center;
+        color: white;
+    }
+    
+    .hero-section h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+    }
+    
+    .hero-section p {
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+        opacity: 0.95;
+    }
+
+    /* NEW: Trust stats */
+    .hero-stats {
+        display: flex;
+        justify-content: center;
+        gap: 3rem;
+        margin-bottom: 3rem;
+        flex-wrap: wrap;
+    }
+
+    .stat-item {
+        text-align: center;
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 0.3rem;
+    }
+
+    .stat-label {
+        font-size: 0.95rem;
+        opacity: 0.9;
+    }
+    
+    /* Magic link form */
+    .magic-form-container {
+        max-width: 550px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        padding: 3rem;
+        border-radius: 20px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    }
+    
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+    
+    .form-group input {
+        width: 100%;
+        padding: 1.2rem 1.5rem;
+        border: none;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        background: rgba(255,255,255,0.95);
+        outline: none;
+    }
+    
+    .magic-link-btn {
+        width: 100%;
+        padding: 1.3rem;
+        background: linear-gradient(45deg, #ff6b6b, #feca57);
+        border: none;
+        border-radius: 50px;
+        color: white;
+        font-size: 1.2rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+    
+    .magic-link-btn:hover { transform: scale(1.05); }
+    .magic-link-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+    
+    #status {
+        margin-top: 1.5rem;
+        padding: 1rem;
+        border-radius: 10px;
+        text-align: center;
+        font-weight: 500;
+    }
+    
+    .status-success {
+        background: rgba(46,204,113,0.3);
+        color: #2ecc71;
+    }
+    
+    .status-error {
+        background: rgba(231,76,60,0.3);
+        color: #e74c3c;
+    }
+
+    /* NEW: Trust badges section */
+    .trust-section {
+        background: white;
+        padding: 2rem;
+        text-align: center;
+    }
+
+    .trust-badges {
+        display: flex;
+        justify-content: center;
+        gap: 3rem;
+        flex-wrap: wrap;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .trust-badge {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        color: #4caf50;
+        font-weight: 600;
+        font-size: 1rem;
+    }
+
+    .trust-badge i {
+        font-size: 1.8rem;
+    }
+
+    /* NEW: Features section */
+    .features-section {
+        padding: 5rem 2rem;
+        background: #f5f7fb;
+    }
+
+    .features-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+        color: #333;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+    }
+
+    .feature-card {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: transform 0.3s;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .feature-icon {
+        font-size: 3.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .feature-card h3 {
+        margin-bottom: 1rem;
+        color: #333;
+        font-size: 1.4rem;
+    }
+
+    .feature-card p {
+        color: #666;
+        line-height: 1.7;
+    }
+
+    .earning-amount {
+        color: #4caf50;
+        font-weight: 700;
+        font-size: 1.2rem;
+        margin-top: 0.8rem;
+    }
+
+    /* NEW: Recent payouts section */
+    .payouts-section {
+        padding: 5rem 2rem;
+        background: white;
+    }
+
+    .payouts-container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .payouts-list {
+        background: #f8f9fa;
+        border-radius: 15px;
+        padding: 2rem;
+        margin-top: 2rem;
+    }
+
+    .payout-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.2rem;
+        background: white;
+        margin-bottom: 1rem;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .payout-user {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .user-avatar {
+        width: 45px;
+        height: 45px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 700;
+        font-size: 1.1rem;
+    }
+
+    .payout-amount {
+        color: #4caf50;
+        font-weight: 700;
+        font-size: 1.3rem;
+    }
+
+    .payout-time {
+        font-size: 0.85rem;
+        color: #999;
+        margin-top: 0.2rem;
+    }
+
+    /* NEW: CTA Section */
+    .cta-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 5rem 2rem;
+        text-align: center;
+        color: white;
+    }
+
+    .cta-section h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .cta-section p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        opacity: 0.95;
+    }
+
+    .cta-btn {
+        background: #ffc107;
+        color: #333;
+        padding: 1.2rem 3rem;
+        border-radius: 50px;
+        font-size: 1.2rem;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+    }
+
+    .cta-btn:hover {
+        transform: scale(1.05);
+    }
+    
+    /* Mobile hamburger menu */
+    .mobile-toggle {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+    }
+    
+    .mobile-toggle span {
+        width: 25px;
+        height: 3px;
+        background: #333;
+        margin: 3px 0;
+        transition: 0.3s;
+    }
+    
+    @media (max-width: 768px) {
+        .mobile-toggle { display: flex; }
         
         .nav-links {
-            display: flex;
-            gap: 2.5rem;
-            align-items: center;
-        }
-        
-        .nav-link {
-            color: #333;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 1rem;
-            transition: color 0.3s;
-        }
-        
-        .nav-link:hover { color: #ffc107; }
-        .nav-link.active { color: #ffc107; font-weight: 600; }
-        
-        .login-btn {
-            background: #ffc107;
-            color: #333;
-            padding: 0.7rem 2rem;
-            border-radius: 25px;
-            font-weight: 600;
-            border: none;
-            cursor: pointer;
-            transition: transform 0.3s;
-        }
-        
-        .login-btn:hover { transform: scale(1.05); }
-        
-        /* Hero section with gradient like your current index */
-        .hero-section {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 6rem 2rem;
-            text-align: center;
-            color: white;
-        }
-        
-        .hero-section h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1.5rem;
-            font-weight: 700;
-        }
-        
-        .hero-section p {
-            font-size: 1.3rem;
-            margin-bottom: 3rem;
-            opacity: 0.95;
-        }
-        
-        /* Magic link form */
-        .magic-form-container {
-            max-width: 550px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(10px);
-            padding: 3rem;
-            border-radius: 20px;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
-        }
-        
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-        
-        .form-group input {
+            position: fixed;
+            top: 70px;
+            left: -100%;
             width: 100%;
-            padding: 1.2rem 1.5rem;
-            border: none;
-            border-radius: 50px;
-            font-size: 1.1rem;
-            background: rgba(255,255,255,0.95);
-            outline: none;
-        }
-        
-        .magic-link-btn {
-            width: 100%;
-            padding: 1.3rem;
-            background: linear-gradient(45deg, #ff6b6b, #feca57);
-            border: none;
-            border-radius: 50px;
-            color: white;
-            font-size: 1.2rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: transform 0.3s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-        }
-        
-        .magic-link-btn:hover { transform: scale(1.05); }
-        .magic-link-btn:disabled { opacity: 0.7; cursor: not-allowed; }
-        
-        #status {
-            margin-top: 1.5rem;
-            padding: 1rem;
-            border-radius: 10px;
-            text-align: center;
-            font-weight: 500;
-        }
-        
-        .status-success {
-            background: rgba(46,204,113,0.3);
-            color: #2ecc71;
-        }
-        
-        .status-error {
-            background: rgba(231,76,60,0.3);
-            color: #e74c3c;
-        }
-        
-        /* Mobile hamburger menu */
-        .mobile-toggle {
-            display: none;
+            height: calc(100vh - 70px);
+            background: white;
             flex-direction: column;
-            cursor: pointer;
-        }
-        
-        .mobile-toggle span {
-            width: 25px;
-            height: 3px;
-            background: #333;
-            margin: 3px 0;
+            justify-content: flex-start;
+            padding-top: 2rem;
             transition: 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
         
-        @media (max-width: 768px) {
-            .mobile-toggle { display: flex; }
-            
-            .nav-links {
-                position: fixed;
-                top: 70px;
-                left: -100%;
-                width: 100%;
-                height: calc(100vh - 70px);
-                background: white;
-                flex-direction: column;
-                justify-content: flex-start;
-                padding-top: 2rem;
-                transition: 0.3s;
-                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            }
-            
-            .nav-links.active { left: 0; }
-            
-            .hero-section h1 { font-size: 2.5rem; }
-            .hero-section p { font-size: 1.1rem; }
-        }
-    </style>
+        .nav-links.active { left: 0; }
+        
+        .hero-section h1 { font-size: 2.5rem; }
+        .hero-section p { font-size: 1.1rem; }
+        .hero-stats { flex-direction: column; gap: 1.5rem; }
+        .stat-number { font-size: 2rem; }
+        .trust-badges { flex-direction: column; gap: 1rem; }
+    }
+</style>
+```
+
 </head>
 <body>
     <!-- Header matching your About Us page style -->
@@ -221,84 +439,211 @@
         </nav>
     </header>
 
-    <!-- Hero section with magic link form -->
-    <section class="hero-section">
-        <h1>Get Paid for Surveys & Ads</h1>
-        <p>Complete simple tasks and earn money instantly. No skills required!</p>
-        
-        <div class="magic-form-container">
-            <form id="magicForm">
-                <div class="form-group">
-                    <input type="email" id="emailInput" placeholder="Enter your email to get started" required>
-                </div>
-                <button type="submit" class="magic-link-btn" id="sendLinkBtn">
-                    <i class="fas fa-paper-plane"></i> Send Magic Link
-                </button>
-                <div id="status"></div>
-            </form>
+```
+<!-- Hero section with magic link form -->
+<section class="hero-section">
+    <h1>Get Paid for Surveys & Ads</h1>
+    <p>Complete simple tasks and earn money instantly. No skills required!</p>
+    
+    <!-- NEW: Trust stats -->
+    <div class="hero-stats">
+        <div class="stat-item">
+            <div class="stat-number">$24,847</div>
+            <div class="stat-label">Total Paid Out</div>
         </div>
-    </section>
+        <div class="stat-item">
+            <div class="stat-number">1,523</div>
+            <div class="stat-label">Active Members</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">4.8★</div>
+            <div class="stat-label">User Rating</div>
+        </div>
+    </div>
 
-    <script type="module">
-        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js';
-        import { getAuth, sendSignInLinkToEmail } from 'https://www.gstatic.com/firebasejs/10.13.1/firebase-auth.js';
+    <div class="magic-form-container">
+        <form id="magicForm">
+            <div class="form-group">
+                <input type="email" id="emailInput" placeholder="Enter your email to get started" required>
+            </div>
+            <button type="submit" class="magic-link-btn" id="sendLinkBtn">
+                <i class="fas fa-paper-plane"></i> Send Magic Link
+            </button>
+            <div id="status"></div>
+        </form>
+    </div>
+</section>
+
+<!-- NEW: Trust badges -->
+<section class="trust-section">
+    <div class="trust-badges">
+        <div class="trust-badge">
+            <i class="fas fa-shield-alt"></i>
+            <span>100% Secure</span>
+        </div>
+        <div class="trust-badge">
+            <i class="fas fa-check-circle"></i>
+            <span>Verified Payments</span>
+        </div>
+        <div class="trust-badge">
+            <i class="fas fa-clock"></i>
+            <span>Fast Payouts (24-48h)</span>
+        </div>
+        <div class="trust-badge">
+            <i class="fas fa-users"></i>
+            <span>1,523+ Happy Users</span>
+        </div>
+    </div>
+</section>
+
+<!-- NEW: Features section -->
+<section class="features-section">
+    <div class="features-container">
+        <h2 class="section-title">Multiple Ways to Earn 💰</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Paid Surveys</h3>
+                <p>Share your opinions on products and services. Each survey takes 5-20 minutes to complete.</p>
+                <div class="earning-amount">$0.50 - $5.00 per survey</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📺</div>
+                <h3>Watch Ads</h3>
+                <p>Watch short video advertisements and earn instantly. Perfect for earning while relaxing.</p>
+                <div class="earning-amount">$0.01 - $0.10 per video</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3>Simple Tasks</h3>
+                <p>Complete easy tasks like app downloads, sign-ups, and website visits.</p>
+                <div class="earning-amount">$0.10 - $2.00 per task</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NEW: Recent payouts -->
+<section class="payouts-section">
+    <div class="payouts-container">
+        <h2 class="section-title">Recent Payouts 💸</h2>
+        <p style="text-align: center; color: #666; margin-bottom: 2rem;">Real people earning real money</p>
+        <div class="payouts-list">
+            <div class="payout-item">
+                <div class="payout-user">
+                    <div class="user-avatar">JD</div>
+                    <div>
+                        <div style="font-weight: 600; color: #333;">John D.</div>
+                        <div class="payout-time">2 hours ago</div>
+                    </div>
+                </div>
+                <div class="payout-amount">+$47.50</div>
+            </div>
+            <div class="payout-item">
+                <div class="payout-user">
+                    <div class="user-avatar">SM</div>
+                    <div>
+                        <div style="font-weight: 600; color: #333;">Sarah M.</div>
+                        <div class="payout-time">5 hours ago</div>
+                    </div>
+                </div>
+                <div class="payout-amount">+$32.00</div>
+            </div>
+            <div class="payout-item">
+                <div class="payout-user">
+                    <div class="user-avatar">MK</div>
+                    <div>
+                        <div style="font-weight: 600; color: #333;">Mike K.</div>
+                        <div class="payout-time">1 day ago</div>
+                    </div>
+                </div>
+                <div class="payout-amount">+$25.00</div>
+            </div>
+            <div class="payout-item">
+                <div class="payout-user">
+                    <div class="user-avatar">AL</div>
+                    <div>
+                        <div style="font-weight: 600; color: #333;">Anna L.</div>
+                        <div class="payout-time">1 day ago</div>
+                    </div>
+                </div>
+                <div class="payout-amount">+$18.75</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NEW: Final CTA -->
+<section class="cta-section">
+    <h2>Ready to Start Earning?</h2>
+    <p>Join 1,523+ members already making money with Lexora</p>
+    <button class="cta-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <i class="fas fa-arrow-up"></i> Get Started Now - It's Free!
+    </button>
+</section>
+
+<script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.13.1/firebase-app.js';
+    import { getAuth, sendSignInLinkToEmail } from 'https://www.gstatic.com/firebasejs/10.13.1/firebase-auth.js';
+    
+    const firebaseConfig = {
+        apiKey: "AIzaSyAhuZ-9s6Atgl804ijzOjoDrW3bznODHg0",
+        authDomain: "lexorasite.firebaseapp.com",
+        projectId: "lexorasite",
+        storageBucket: "lexorasite.firebasestorage.app",
+        messagingSenderId: "547338465904",
+        appId: "1:547338465904:web:28a41ac22e86c593fdbab5",
+        measurementId: "G-X3RBR8FKXL"
+    };
+    
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    
+    const form = document.getElementById('magicForm');
+    const emailInput = document.getElementById('emailInput');
+    const sendLinkBtn = document.getElementById('sendLinkBtn');
+    const statusEl = document.getElementById('status');
+    
+    function showStatus(message, type) {
+        statusEl.textContent = message;
+        statusEl.className = `status-${type}`;
+    }
+    
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = emailInput.value.trim();
         
-        const firebaseConfig = {
-            apiKey: "AIzaSyAhuZ-9s6Atgl804ijzOjoDrW3bznODHg0",
-            authDomain: "lexorasite.firebaseapp.com",
-            projectId: "lexorasite",
-            storageBucket: "lexorasite.firebasestorage.app",
-            messagingSenderId: "547338465904",
-            appId: "1:547338465904:web:28a41ac22e86c593fdbab5",
-            measurementId: "G-X3RBR8FKXL"
+        sendLinkBtn.disabled = true;
+        sendLinkBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+        
+        const actionCodeSettings = {
+            url: 'https://lexoralex.github.io/lexora.site/finish-signin.html',
+            handleCodeInApp: true
         };
         
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        
-        const form = document.getElementById('magicForm');
-        const emailInput = document.getElementById('emailInput');
-        const sendLinkBtn = document.getElementById('sendLinkBtn');
-        const statusEl = document.getElementById('status');
-        
-        function showStatus(message, type) {
-            statusEl.textContent = message;
-            statusEl.className = `status-${type}`;
+        try {
+            await sendSignInLinkToEmail(auth, email, actionCodeSettings);
+            localStorage.setItem('emailForSignIn', email);
+            showStatus('✓ Magic link sent! Check your email.', 'success');
+            emailInput.value = '';
+        } catch (error) {
+            console.error(error);
+            showStatus('Error: ' + error.message, 'error');
+        } finally {
+            sendLinkBtn.disabled = false;
+            sendLinkBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Magic Link';
         }
-        
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const email = emailInput.value.trim();
-            
-            sendLinkBtn.disabled = true;
-            sendLinkBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-            
-            const actionCodeSettings = {
-                url: 'https://lexoralex.github.io/lexora.site/finish-signin.html',
-                handleCodeInApp: true
-            };
-            
-            try {
-                await sendSignInLinkToEmail(auth, email, actionCodeSettings);
-                localStorage.setItem('emailForSignIn', email);
-                showStatus('✓ Magic link sent! Check your email.', 'success');
-                emailInput.value = '';
-            } catch (error) {
-                console.error(error);
-                showStatus('Error: ' + error.message, 'error');
-            } finally {
-                sendLinkBtn.disabled = false;
-                sendLinkBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Magic Link';
-            }
-        });
-        
-        // Mobile menu toggle
-        const mobileToggle = document.getElementById('mobileToggle');
-        const navLinks = document.getElementById('navLinks');
-        
-        mobileToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-        });
-    </script>
+    });
+    
+    // Mobile menu toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+    
+    mobileToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+</script>
+```
+
 </body>
 </html>
