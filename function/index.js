@@ -86,112 +86,8 @@ exports.sendMagicLink = functions.https.onRequest(async (req, res) => {
   }
 });
 // ============================================
-// OFFERWALL INTEGRATION - NEW CODE BELOW
+// HELPER FUNCTIONS AND ADDITIONAL UTILITIES
 // ============================================
-
-// This function handles postbacks from AdGate Media, PixelPoint, and other providers
-exports.offerwallPostback = functions.https.onRequest(async (req, res) => {
-  // Enable CORS
-  res.set('Access-Control-Allow-Origin', '*');
-  res.set('Access-Control-Allow-Methods', 'GET, POST');
-  res.set('Access-Control-Allow-Headers', 'Content-Type');
-
-  if (req.method === 'OPTIONS') {
-    res.status(204).send('');
-    return;
-  }
-
-  try {
-    console.log('Postback received:', req.query);
-
-    // Extract parameters (these come from the provider)
-    const {
-      user_id,      // Your user's ID
-      amount,       // Amount earned (in cents or points)
-      offer_id,     // Offer/survey ID
-      payout,       // Your payout from provider
-      currency,     // Currency code
-      ip,           // User's IP
-      status,       // Completion status
-      secret        // Security key to verify authenticity
-    } = req.query;
-
-    // SECURITY: Verify the secret key matches your configured secret
-    const EXPECTED_SECRET = 'YOUR_SECRET_KEY_HERE'; // ← CHANGE THIS LATER!
-    if (secret !== EXPECTED_SECRET) {
-      console.error('Invalid secret key');
-      res.status(403).send('Invalid secret');
-      return;
-    }
-
-    // Validate required fields
-    if (!user_id || !amount) {
-      res.status(400).send('Missing required parameters');
-      return;
-    }
-
-    // Only credit if status is successful
-    if (status && status !== '1' && status !== 'completed') {
-      console.log('Offer not completed, status:', status);
-      res.status(200).send('OK');
-      return;
-    }
-
-    const db = admin.firestore();
-    const pointsToCredit = parseFloat(amount);
-
-    // Update user's balance
-    const userRef = db.collection('users').doc(user_id);
-    
-    await db.runTransaction(async (transaction) => {
-      const userDoc = await transaction.get(userRef);
-      
-      if (!userDoc.exists) {
-        // Create user if doesn't exist
-        transaction.set(userRef, {
-          email: user_id,
-          balance: pointsToCredit,
-          totalEarned: pointsToCredit,
-          createdAt: admin.firestore.FieldValue.serverTimestamp()
-        });
-      } else {
-        // Update existing user
-        const currentBalance = userDoc.data().balance || 0;
-        const currentTotal = userDoc.data().totalEarned || 0;
-        
-        transaction.update(userRef, {
-          balance: currentBalance + pointsToCredit,
-          totalEarned: currentTotal + pointsToCredit
-        });
-      }
-
-      // Record transaction
-      const transactionRef = db.collection('transactions').doc();
-      transaction.set(transactionRef, {
-        userId: user_id,
-        type: 'offer_completed',
-        amount: pointsToCredit,
-        offerId: offer_id || 'unknown',
-        provider: req.query.provider || 'adgate',
-        status: 'completed',
-        ip: ip || req.ip,
-        payout: parseFloat(payout || 0),
-        currency: currency || 'USD',
-        timestamp: admin.firestore.FieldValue.serverTimestamp(),
-        metadata: req.query
-      });
-    });
-
-    console.log(`Credited ${pointsToCredit} points to user ${user_id}`);
-    
-    // Return success (important for provider to mark as processed)
-    res.status(200).send('1'); // Most providers expect "1" for success
-    
-  } catch (error) {
-    console.error('Postback processing error:', error);
-    res.status(500).send('Error processing postback');
-  }
-});
 
 // Get user balance
 exports.getUserBalance = functions.https.onCall(async (data, context) => {
@@ -313,5 +209,92 @@ exports.requestPayout = functions.https.onCall(async (data, context) => {
   } catch (error) {
     console.error('Payout error:', error);
     throw new functions.https.HttpsError('internal', error.message);
+  }
+});
+
+// ===============================================
+// OFFERWALL POSTBACK HANDLER FOR CPX RESEARCH
+// ===============================================
+exports.offerwallPostback = functions.https.onRequest(async (req, res) => {
+  res.set('Access-Control-Allow-Origin', '*');
+  res.set('Access-Control-Allow-Methods', 'GET, POST');
+  res.set('Access-Control-Allow-Headers', 'Content-Type');
+
+  if (req.method === 'OPTIONS') {
+    res.status(204).send('');
+    return;
+  }
+
+  try {
+    console.log('Postback received:', req.query);
+
+    // Extract CPX Research parameters
+    const {
+      user_id,
+      trans_id,
+      currency_amount,
+      reward_amount,
+      survey_id,
+      status
+    } = req.query;
+
+    // Validate required fields
+    if (!user_id || !reward_amount) {
+      res.status(400).send('Missing required parameters');
+      return;
+    }
+
+    const db = admin.firestore();
+    const pointsToCredit = parseFloat(reward_amount);
+
+    // Update user's balance in Firestore
+    const userRef = db.collection('users').doc(user_id);
+    
+    await db.runTransaction(async (transaction) => {
+      const userDoc = await transaction.get(userRef);
+      
+      if (!userDoc.exists) {
+        // Create user if doesn't exist
+        transaction.set(userRef, {
+          userId: user_id,
+          balance: pointsToCredit,
+          totalEarned: pointsToCredit,
+          createdAt: admin.firestore.FieldValue.serverTimestamp()
+        });
+      } else {
+        // Update existing user
+        const currentBalance = userDoc.data().balance || 0;
+        const currentTotal = userDoc.data().totalEarned || 0;
+        
+        transaction.update(userRef, {
+          balance: currentBalance + pointsToCredit,
+          totalEarned: currentTotal + pointsToCredit
+        });
+      }
+
+      // Record transaction in transactions collection
+      const transactionRef = db.collection('transactions').doc();
+      transaction.set(transactionRef, {
+        userId: user_id,
+        type: 'cpx_survey_completed',
+        amount: pointsToCredit,
+        surveyId: survey_id || 'unknown',
+        transactionId: trans_id || 'unknown',
+        provider: 'cpx_research',
+        status: status || 'completed',
+        currencyAmount: parseFloat(currency_amount || 0),
+        timestamp: admin.firestore.FieldValue.serverTimestamp(),
+        metadata: req.query
+      });
+    });
+
+    console.log(`CPX Research: Credited ${pointsToCredit} points to user ${user_id}`);
+    
+    // Return success response
+    res.status(200).send('1');
+    
+  } catch (error) {
+    console.error('CPX Research postback error:', error);
+    res.status(500).send('Error processing postback');
   }
 });
